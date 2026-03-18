@@ -1,0 +1,31 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative "../lib/lid_angle_sensor"
+
+mode = :creak
+wav = nil
+
+ARGV.each_with_index do |arg, i|
+  case arg
+  when "--mode", "-m"
+    mode = ARGV[i + 1]&.to_sym || :creak
+  when "--wav", "-w"
+    wav = ARGV[i + 1]
+  when "--help", "-h"
+    puts <<~HELP
+      Usage: lid_angle_sensor [options]
+
+      Options:
+        -m, --mode MODE   Audio mode: creak (default) or theremin
+        -w, --wav PATH    Path to WAV file for creak mode
+        -h, --help        Show this help
+
+      Environment:
+        LID_ANGLE_LOG_LEVEL   Set to DEBUG, INFO, WARN, or ERROR
+    HELP
+    exit 0
+  end
+end
+
+LidAngleSensor::CLI.new(audio_mode: mode, wav_path: wav).run
